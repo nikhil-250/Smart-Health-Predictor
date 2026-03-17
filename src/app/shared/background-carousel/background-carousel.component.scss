@@ -1,0 +1,41 @@
+.bg-carousel {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-carousel__track {
+  position: absolute;
+  inset: 0;
+}
+
+.bg-carousel__slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+  will-change: opacity;
+}
+
+.bg-carousel__slide--active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.bg-carousel__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.78) 35%,
+    rgba(0, 0, 0, 0.92) 100%
+  );
+  pointer-events: none;
+}

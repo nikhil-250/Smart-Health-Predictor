@@ -1,0 +1,63 @@
+<div class="app-page container py-4 admin-page">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="admin-title mb-1">Admin – All users' data</h1>
+      <p class="text-muted small mb-0">Health reports from all users (you are logged in as admin).</p>
+    </div>
+    <a mat-stroked-button routerLink="/dashboard">
+      <mat-icon class="me-1">dashboard</mat-icon>
+      Dashboard
+    </a>
+  </div>
+
+  @if (loading) {
+    <div class="text-center py-5">
+      <mat-spinner diameter="40" class="mx-auto"></mat-spinner>
+      <p class="mt-2 text-muted">Loading all reports…</p>
+    </div>
+  } @else if (dataSource.data.length === 0) {
+    <mat-card class="glass-card p-5 text-center app-card-lift">
+      <mat-icon class="display-4 text-muted mb-2">folder_off</mat-icon>
+      <h2 class="h5 mb-2">No health reports yet</h2>
+      <p class="text-muted mb-0">When users run predictions, they will appear here.</p>
+    </mat-card>
+  } @else {
+    <mat-card class="glass-card overflow-hidden admin-table-card">
+      <div class="table-responsive">
+        <table mat-table [dataSource]="dataSource" class="w-100 admin-table">
+          <ng-container matColumnDef="date">
+            <th mat-header-cell *matHeaderCellDef>Date</th>
+            <td mat-cell *matCellDef="let r">{{ formatDate(r.createdAt) }}</td>
+          </ng-container>
+          <ng-container matColumnDef="user">
+            <th mat-header-cell *matHeaderCellDef>User</th>
+            <td mat-cell *matCellDef="let r">{{ r.userDisplay || r.userId }}</td>
+          </ng-container>
+          <ng-container matColumnDef="disease">
+            <th mat-header-cell *matHeaderCellDef>Prediction</th>
+            <td mat-cell *matCellDef="let r">{{ r.prediction?.diseaseName || '—' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="risk">
+            <th mat-header-cell *matHeaderCellDef>Risk</th>
+            <td mat-cell *matCellDef="let r">
+              <span class="badge" [ngClass]="getRiskClass(r.prediction?.riskLevel || 'low')">
+                {{ (r.prediction?.riskLevel || 'low') | titlecase }}
+              </span>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="action">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let r">
+              <a mat-button [routerLink]="['/result', r.id]" color="primary">View</a>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="admin-row"></tr>
+        </table>
+      </div>
+      <div class="admin-footer px-3 py-2">
+        Showing {{ dataSource.data.length }} report(s). Only admins can see this page.
+      </div>
+    </mat-card>
+  }
+</div>

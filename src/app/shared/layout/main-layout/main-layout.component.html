@@ -1,0 +1,49 @@
+<app-background-carousel></app-background-carousel>
+<header class="main-header">
+  <mat-toolbar class="toolbar toolbar-dark rounded-0 px-3 px-md-4">
+    <a routerLink="/" class="brand-link d-flex align-items-center text-decoration-none me-4">
+      <mat-icon class="me-2 logo-icon">medical_services</mat-icon>
+      <span class="fw-bold d-none d-sm-inline">Smart Health Predictor</span>
+    </a>
+    <span class="flex-grow-1"></span>
+    <nav class="d-flex align-items-center gap-1">
+      @if (auth.user(); as user) {
+        <a mat-button routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          Dashboard
+        </a>
+        <a mat-button routerLink="/predict">Predict</a>
+        <a mat-button routerLink="/history">History</a>
+        <a mat-button routerLink="/explore">Explore</a>
+        @if (auth.isAdmin()) {
+          <a mat-button routerLink="/admin" routerLinkActive="active">Admin</a>
+        }
+        <button mat-icon-button [matMenuTriggerFor]="userMenu" aria-label="User menu">
+          <mat-icon>account_circle</mat-icon>
+        </button>
+        <mat-menu #userMenu="matMenu">
+          <div class="px-3 py-2 small text-muted">{{ user.email }}</div>
+          <button mat-menu-item routerLink="/dashboard">
+            <mat-icon>dashboard</mat-icon>
+            <span>Dashboard</span>
+          </button>
+          @if (auth.isAdmin()) {
+            <button mat-menu-item routerLink="/admin">
+              <mat-icon>admin_panel_settings</mat-icon>
+              <span>Admin</span>
+            </button>
+          }
+          <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Logout</span>
+          </button>
+        </mat-menu>
+      } @else {
+        <a mat-button routerLink="/login">Login</a>
+        <a mat-flat-button color="primary" routerLink="/signup">Sign Up</a>
+      }
+    </nav>
+  </mat-toolbar>
+</header>
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>

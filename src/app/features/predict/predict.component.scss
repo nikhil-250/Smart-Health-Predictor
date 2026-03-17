@@ -1,0 +1,171 @@
+.predict-page-wrapper {
+  min-height: 100%;
+}
+
+.predict-page {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.predict-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-glow {
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, var(--app-accent-soft) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.predict-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.predict-subtitle {
+  color: var(--app-text-muted);
+}
+
+.section-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--app-accent);
+  display: block;
+}
+
+.checkup-type-selector .section-label {
+  margin-bottom: 0.75rem;
+}
+
+.checkup-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.checkup-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 1rem;
+  border: 2px solid var(--app-border);
+  border-radius: var(--app-radius);
+  cursor: pointer;
+  transition: var(--app-transition);
+  background: var(--app-card-hover);
+
+  &:hover {
+    border-color: var(--app-accent);
+    box-shadow: 0 4px 24px rgba(234, 179, 8, 0.15);
+    transform: translateY(-2px);
+  }
+
+  &.selected {
+    border-color: var(--app-accent);
+    background: var(--app-accent-soft);
+    box-shadow: 0 4px 24px rgba(234, 179, 8, 0.2);
+  }
+}
+
+.option-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.option-title {
+  font-weight: 600;
+  color: var(--app-text);
+  margin-bottom: 0.25rem;
+}
+
+.option-desc {
+  font-size: 0.8rem;
+  color: var(--app-text-muted);
+}
+
+.symptom-category {
+  animation: fadeIn 0.4s ease;
+}
+
+.category-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--app-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.symptom-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.symptom-chip {
+  padding: 0.45rem 1rem;
+  border: 1.5px solid var(--app-border);
+  border-radius: 2rem;
+  background: var(--app-card-hover);
+  font-size: 0.85rem;
+  color: var(--app-text-muted);
+  cursor: pointer;
+  transition: var(--app-transition);
+
+  &:hover {
+    border-color: var(--app-accent);
+    color: var(--app-accent);
+    transform: scale(1.02);
+  }
+
+  &.selected {
+    background: var(--app-accent);
+    border-color: var(--app-accent);
+    color: #0f172a;
+    box-shadow: var(--app-shadow-accent);
+  }
+}
+
+.submit-btn {
+  font-weight: 600;
+  border-radius: var(--app-radius-sm);
+  transition: transform var(--app-transition), box-shadow var(--app-transition);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--app-shadow-accent);
+  }
+  &:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: cardIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

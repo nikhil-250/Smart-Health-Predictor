@@ -1,1 +1,257 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@import 'design-tokens.scss';
+@import 'theme.scss';
+
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+:root {
+  --success: #22c55e;
+  --warning: #eab308;
+  --danger: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --primary: #eab308;
+  --radius: var(--app-radius);
+  --shadow: var(--app-shadow);
+  --transition: var(--app-transition);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #000000;
+  color: var(--app-text);
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+/* Global dark form fields */
+.mat-mdc-form-field .mdc-notched-outline .mdc-notched-outline__leading,
+.mat-mdc-form-field .mdc-notched-outline .mdc-notched-outline__notch,
+.mat-mdc-form-field .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-color: var(--app-border) !important;
+}
+.mat-mdc-form-field:hover .mdc-notched-outline .mdc-notched-outline__leading,
+.mat-mdc-form-field:hover .mdc-notched-outline .mdc-notched-outline__notch,
+.mat-mdc-form-field:hover .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+.mat-mdc-form-field.mat-focused .mdc-notched-outline .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-color: var(--app-accent) !important;
+  border-width: 2px !important;
+}
+.mat-mdc-text-field-wrapper {
+  background: var(--app-card) !important;
+  border-radius: var(--app-radius-xs) !important;
+}
+.mat-mdc-form-field .mat-mdc-floating-label,
+.mat-mdc-input-element,
+.mat-mdc-select-value {
+  color: var(--app-text) !important;
+}
+.mat-mdc-form-field .mat-mdc-floating-label.mdc-floating-label--float-above {
+  color: var(--app-accent) !important;
+}
+.mat-mdc-input-element::placeholder {
+  color: var(--app-text-muted) !important;
+  opacity: 0.8;
+}
+.mat-mdc-form-field .mat-mdc-select-arrow,
+.mat-mdc-form-field .mat-icon {
+  color: var(--app-text-muted) !important;
+}
+.mat-mdc-form-field.mat-focused .mat-icon,
+.mat-mdc-form-field .mat-icon {
+  color: var(--app-accent) !important;
+}
+.mat-mdc-form-field .mdc-line-ripple::before,
+.mat-mdc-form-field .mdc-line-ripple::after {
+  border-bottom-color: var(--app-accent) !important;
+}
+.mat-mdc-form-field-subscript-wrapper {
+  padding: 0 0 0 1em;
+}
+.mat-mdc-form-field-error {
+  color: #f87171 !important;
+}
+
+/* Primary buttons = accent */
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-flat-button.mat-primary {
+  background: var(--app-accent) !important;
+  color: #0f172a !important;
+  border-radius: var(--app-radius-sm) !important;
+  font-weight: 600 !important;
+  transition: transform var(--app-transition), box-shadow var(--app-transition) !important;
+}
+.mat-mdc-raised-button.mat-primary:hover:not(:disabled),
+.mat-mdc-flat-button.mat-primary:hover:not(:disabled) {
+  background: var(--app-accent-hover) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--app-shadow-accent) !important;
+}
+.mat-mdc-raised-button.mat-primary:active:not(:disabled),
+.mat-mdc-flat-button.mat-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+/* Outlined buttons */
+.mat-mdc-outlined-button {
+  border-color: var(--app-border) !important;
+  color: var(--app-text) !important;
+  border-radius: var(--app-radius-sm) !important;
+  transition: border-color var(--app-transition), color var(--app-transition), background var(--app-transition), transform var(--app-transition) !important;
+}
+.mat-mdc-outlined-button:hover:not(:disabled) {
+  border-color: var(--app-accent) !important;
+  color: var(--app-accent) !important;
+  background: var(--app-accent-soft) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Card base */
+.glass-card,
+.mat-mdc-card {
+  background: var(--app-card) !important;
+  color: var(--app-text) !important;
+  border: 1px solid var(--app-border) !important;
+  border-radius: var(--app-radius) !important;
+  box-shadow: var(--app-shadow) !important;
+  transition: transform var(--app-transition), box-shadow var(--app-transition), background var(--app-transition) !important;
+}
+.mat-mdc-card:hover,
+.glass-card:hover {
+  box-shadow: var(--app-shadow-hover) !important;
+}
+
+.risk-low { color: #4ade80; }
+.risk-medium { color: #fbbf24; }
+.risk-high { color: #f87171; }
+.risk-critical { color: #ef4444; font-weight: 600; }
+
+/* Snackbar */
+.snackbar-success {
+  --mdc-snackbar-container-color: #16a34a;
+  --mdc-snackbar-supporting-text-color: #fff;
+  .mat-mdc-snack-bar-label { color: #fff !important; }
+  .mat-mdc-button { color: #bbf7d0 !important; }
+}
+.snackbar-warning {
+  --mdc-snackbar-container-color: #ca8a04;
+  --mdc-snackbar-supporting-text-color: #fff;
+  .mat-mdc-snack-bar-label { color: #fff !important; }
+  .mat-mdc-button { color: #fef08a !important; }
+}
+.snackbar-danger {
+  --mdc-snackbar-container-color: #b91c1c;
+  --mdc-snackbar-supporting-text-color: #fff;
+  .mat-mdc-snack-bar-label { color: #fff !important; font-weight: 600; }
+  .mat-mdc-button { color: #fecaca !important; }
+}
+
+/* Page transition – smooth and magical */
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.main-content {
+  min-height: calc(100vh - 64px);
+  animation: pageIn 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.app-page {
+  animation: pageIn 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 100%;
+}
+.auth-page {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* Interactive card lift */
+.app-card-lift {
+  transition: transform var(--app-transition), box-shadow var(--app-transition) !important;
+}
+.app-card-lift:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: var(--app-shadow-hover) !important;
+}
+
+/* Link in dark context */
+a.text-primary {
+  color: var(--app-accent) !important;
+}
+a.text-primary:hover {
+  color: var(--app-accent-hover) !important;
+}
+
+/* Alerts on dark */
+.alert-info {
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #93c5fd;
+}
+.alert-danger {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+.alert-success {
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #86efac;
+}
+
+/* Spinner on dark */
+.spinner-border.text-primary {
+  color: var(--app-accent) !important;
+}
+.mat-mdc-progress-spinner circle {
+  stroke: var(--app-accent) !important;
+}
+
+/* Text muted */
+.text-muted {
+  color: var(--app-text-muted) !important;
+}
+
+/* Badges (risk) – keep existing risk-low etc for semantics, add dark-friendly bg */
+.badge.risk-low { background: rgba(34, 197, 94, 0.25); color: #4ade80; }
+.badge.risk-medium { background: rgba(234, 179, 8, 0.25); color: #fbbf24; }
+.badge.risk-high,
+.badge.risk-critical { background: rgba(239, 68, 68, 0.25); color: #f87171; }
+
+/* Focus ring for accessibility + polish */
+:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+button:focus-visible,
+a:focus-visible,
+[routerLink]:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}

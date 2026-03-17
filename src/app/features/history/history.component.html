@@ -1,0 +1,54 @@
+<div class="app-page container py-4 history-page">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="history-title mb-1">Health history</h1>
+      <p class="text-muted small mb-0">Your past predictions and risk results</p>
+    </div>
+    <a mat-flat-button color="primary" routerLink="/predict">
+      <mat-icon class="me-1">add</mat-icon>
+      New prediction
+    </a>
+  </div>
+
+  @if (loading) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-2 text-muted">Loading…</p>
+    </div>
+  } @else if (reports.length === 0) {
+    <mat-card class="glass-card p-5 text-center app-card-lift empty-card">
+      <mat-icon class="display-4 text-muted mb-2">history</mat-icon>
+      <h2 class="h5 mb-2">No health checks yet</h2>
+      <p class="text-muted mb-4">Your prediction history will appear here.</p>
+      <a mat-flat-button color="primary" routerLink="/predict">Run your first prediction</a>
+    </mat-card>
+  } @else {
+    <div class="row g-4">
+      @for (r of reports; track r.id || r.createdAt) {
+        <div class="col-12" style="animation: itemIn 0.4s ease both" [style.animation-delay]="(50 * $index) + 'ms'">
+          <a [routerLink]="['/result', r.id]" class="text-decoration-none history-link">
+            <mat-card class="glass-card p-4 app-card-lift history-card">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div>
+                  <h2 class="h6 fw-bold mb-1">{{ r.prediction?.diseaseName || 'Health check' }}</h2>
+                  <span class="badge me-2" [ngClass]="getRiskClass(r.prediction?.riskLevel || 'low')">
+                    {{ (r.prediction?.riskLevel || 'low') | titlecase }}
+                  </span>
+                  <span class="text-muted small">{{ formatDate(r.createdAt) }}</span>
+                </div>
+                <mat-icon class="history-chevron">chevron_right</mat-icon>
+              </div>
+              @if (r.bmi != null || r.wellnessScore != null) {
+                <div class="mt-2 small text-muted">
+                  @if (r.bmi != null) { BMI: {{ r.bmi }} }
+                  @if (r.bmi != null && r.wellnessScore != null) { <span class="mx-1">·</span> }
+                  @if (r.wellnessScore != null) { Wellness: {{ r.wellnessScore }}/100 }
+                </div>
+              }
+            </mat-card>
+          </a>
+        </div>
+      }
+    </div>
+  }
+</div>

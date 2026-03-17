@@ -1,0 +1,13 @@
+<div class="bg-carousel" aria-hidden="true">
+  <div class="bg-carousel__track">
+    @for (img of images; track $index) {
+      <div
+        class="bg-carousel__slide"
+        [class.bg-carousel__slide--active]="isActive($index)"
+        [style.backgroundImage]="'url(' + img + ')'"
+        role="presentation"
+      ></div>
+    }
+  </div>
+  <div class="bg-carousel__overlay"></div>
+</div>

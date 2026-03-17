@@ -1,0 +1,100 @@
+<div class="landing-dark">
+  <section class="hero-section">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1 class="hero-title">
+            Your Health, <span class="text-accent">Smarter</span>
+          </h1>
+          <p class="hero-lead">
+            Normal checkup or full body scan. 70+ conditions. Get risk insights, prevention tips, and doctor recommendations in seconds.
+          </p>
+          <div class="hero-cta">
+            <a mat-flat-button routerLink="/signup" class="btn-hero btn-accent">
+              Get Started Free
+            </a>
+            <a mat-stroked-button routerLink="/login" class="btn-hero btn-outline-light">Sign In</a>
+          </div>
+        </div>
+        <div class="hero-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600"
+            alt="Healthcare"
+            class="hero-img"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-features scroll-reveal" appInView>
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Why Smart Health Predictor?</h2>
+        <p class="section-subtitle">Features designed for better health awareness</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-wrap icon-1"><mat-icon>psychology</mat-icon></div>
+          <h3>70+ Conditions</h3>
+          <p>From heart attack risk to flu, diabetes, hypertension, arthritis, GERD, and more. Normal or full body checkup.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap icon-2"><mat-icon>insights</mat-icon></div>
+          <h3>Health Insights</h3>
+          <p>BMI, wellness score, and visual charts. Severity alerts: green for low, amber for medium, red for high or critical risk.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap icon-3"><mat-icon>verified_user</mat-icon></div>
+          <h3>Secure & Private</h3>
+          <p>Your data is stored securely. This is not a substitute for medical diagnosis—always consult a healthcare professional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works scroll-reveal" appInView>
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Three simple steps to your health insight</p>
+      </div>
+      <app-carousel [slideCount]="3" [itemWidth]="340" [showDots]="true" class="steps-carousel">
+        <div class="step-slide">
+          <div class="step-num">1</div>
+          <h3>Sign Up</h3>
+          <p>Create a free account in seconds.</p>
+        </div>
+        <div class="step-slide">
+          <div class="step-num">2</div>
+          <h3>Enter Your Data</h3>
+          <p>Choose normal or full body checkup. Add vitals and symptoms.</p>
+        </div>
+        <div class="step-slide">
+          <div class="step-num">3</div>
+          <h3>Get Your Result</h3>
+          <p>See risk level, recommendations, and when to seek help.</p>
+        </div>
+      </app-carousel>
+    </div>
+  </section>
+
+  <section class="cta-section scroll-reveal" appInView>
+    <div class="container">
+      <div class="cta-card">
+        <h2 class="cta-title">Ready to take control of your health?</h2>
+        <p class="cta-subtitle">Join users who use Smart Health Predictor for early insights.</p>
+        <a mat-flat-button routerLink="/signup" class="btn-cta">
+          Get Started Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; {{ currentYear }} Smart Health Predictor. For educational purposes. Always consult a healthcare professional.
+    </div>
+  </footer>
+</div>

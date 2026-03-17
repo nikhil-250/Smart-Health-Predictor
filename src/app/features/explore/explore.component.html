@@ -1,0 +1,47 @@
+<div class="app-page explore-page">
+  <header class="explore-hero">
+    <h1 class="hero-title">Explore health</h1>
+    <p class="hero-subtitle">Learn about conditions and risk factors we help you track</p>
+  </header>
+
+  <section class="carousel-section">
+    <app-carousel [slideCount]="cards.length" [itemWidth]="320" [showDots]="true" class="explore-carousel">
+      @for (card of cards; track card.id) {
+        <a [routerLink]="card.route" class="explore-card app-card-lift">
+          <div class="card-icon-wrap"><mat-icon>{{ card.icon }}</mat-icon></div>
+          <h2 class="card-title">{{ card.title }}</h2>
+          <p class="card-body">{{ card.body }}</p>
+          <span class="card-cta">Check your risk →</span>
+        </a>
+      }
+    </app-carousel>
+  </section>
+
+  <section class="info-section">
+    <h2 class="section-title">Why track your risk?</h2>
+    <div class="info-grid">
+      <div class="info-block app-card-lift">
+        <div class="info-icon-wrap"><mat-icon>insights</mat-icon></div>
+        <h3>Early insight</h3>
+        <p>See risk levels for 70+ conditions based on your inputs. Not a diagnosis—always consult a doctor.</p>
+      </div>
+      <div class="info-block app-card-lift">
+        <div class="info-icon-wrap"><mat-icon>recommend</mat-icon></div>
+        <h3>Actionable tips</h3>
+        <p>Get prevention tips and when to seek care. Use results to start a conversation with your provider.</p>
+      </div>
+      <div class="info-block app-card-lift">
+        <div class="info-icon-wrap"><mat-icon>security</mat-icon></div>
+        <h3>Private & secure</h3>
+        <p>Your data is stored securely. We never share it. This tool is for education and awareness only.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <a mat-flat-button color="primary" routerLink="/predict" class="cta-btn">
+      <mat-icon>add</mat-icon>
+      Run a health check
+    </a>
+  </section>
+</div>

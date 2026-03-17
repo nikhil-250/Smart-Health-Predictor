@@ -1,0 +1,88 @@
+.result-page-wrapper {
+  min-height: 100%;
+}
+
+.result-page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.result-content {
+  animation: resultFadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes resultFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-main-card {
+  transition: box-shadow var(--app-transition);
+}
+
+.result-image-col {
+  background: var(--app-card-hover);
+}
+
+.result-placeholder-icon {
+  color: var(--app-accent) !important;
+  font-size: 80px;
+  width: 80px;
+  height: 80px;
+}
+
+.risk-card-critical {
+  border-left: 4px solid var(--app-danger);
+  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.2);
+}
+
+.risk-card-high {
+  border-left: 4px solid #f87171;
+  box-shadow: 0 8px 28px rgba(239, 68, 68, 0.15);
+}
+
+.risk-card-medium {
+  border-left: 4px solid var(--app-accent);
+}
+
+.risk-card-low {
+  border-left: 4px solid var(--app-success);
+}
+
+.alert-message {
+  background: var(--app-accent-soft);
+  border-left: 4px solid currentColor;
+}
+
+.risk-critical .alert-message {
+  background: rgba(239, 68, 68, 0.15);
+  border-left-color: var(--app-danger);
+  animation: pulseDanger 2s ease-in-out infinite;
+}
+
+.risk-high .alert-message {
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.risk-medium .alert-message {
+  background: var(--app-accent-soft);
+}
+
+.risk-low .alert-message {
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.result-tips {
+  color: var(--app-text-muted);
+}
+
+@keyframes pulseDanger {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.92; }
+}

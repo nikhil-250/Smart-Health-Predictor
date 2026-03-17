@@ -1,0 +1,44 @@
+.history-page {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.history-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.history-link {
+  color: inherit;
+  display: block;
+}
+
+.history-card {
+  transition: border-color var(--app-transition);
+}
+
+.history-card:hover {
+  border-color: rgba(234, 179, 8, 0.25) !important;
+}
+
+.history-chevron {
+  color: var(--app-text-muted) !important;
+  transition: transform var(--app-transition);
+}
+
+.history-link:hover .history-chevron {
+  color: var(--app-accent) !important;
+  transform: translateX(4px);
+}
+
+@keyframes itemIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

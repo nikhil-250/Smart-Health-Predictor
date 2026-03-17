@@ -1,0 +1,160 @@
+<div class="app-page predict-page-wrapper">
+  <div class="container py-4 predict-page">
+    <mat-card class="predict-card glass-card p-4 p-md-5 app-card-lift animate-in">
+      <div class="card-glow"></div>
+      <h1 class="predict-title mb-2">Health Check</h1>
+      <p class="predict-subtitle mb-4">Choose checkup type and enter your data. We assess risk across many conditions.</p>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="row g-4">
+          <div class="col-12">
+            <div class="checkup-type-selector mb-4">
+              <label class="section-label mb-3">Checkup type</label>
+              <div class="checkup-options">
+                <label class="checkup-option" [class.selected]="form.get('checkupType')?.value === 'normal'">
+                  <input type="radio" formControlName="checkupType" value="normal" class="d-none" />
+                  <span class="option-icon">🩺</span>
+                  <span class="option-title">Normal checkup</span>
+                  <span class="option-desc">Basic vitals only – quick assessment</span>
+                </label>
+                <label class="checkup-option" [class.selected]="form.get('checkupType')?.value === 'full_body'">
+                  <input type="radio" formControlName="checkupType" value="full_body" class="d-none" />
+                  <span class="option-icon">🫀</span>
+                  <span class="option-title">Full body checkup</span>
+                  <span class="option-desc">Vitals + symptoms – comprehensive scan</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12"><h2 class="section-label">Basic info</h2></div>
+          <div class="col-6 col-md-3">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Age</mat-label>
+              <input matInput type="number" formControlName="age" min="1" max="120" />
+              <mat-icon matPrefix>cake</mat-icon>
+              <mat-error>Age 1–120</mat-error>
+            </mat-form-field>
+          </div>
+          <div class="col-6 col-md-3">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Gender</mat-label>
+              <mat-select formControlName="gender">
+                <mat-option value="male">Male</mat-option>
+                <mat-option value="female">Female</mat-option>
+                <mat-option value="other">Other</mat-option>
+              </mat-select>
+              <mat-icon matPrefix>person</mat-icon>
+            </mat-form-field>
+          </div>
+          <div class="col-6 col-md-3">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Height (cm)</mat-label>
+              <input matInput type="number" formControlName="height" min="100" max="250" />
+              <mat-icon matPrefix>height</mat-icon>
+              <mat-error>100–250</mat-error>
+            </mat-form-field>
+          </div>
+          <div class="col-6 col-md-3">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Weight (kg)</mat-label>
+              <input matInput type="number" formControlName="weight" min="20" max="300" />
+              <mat-icon matPrefix>monitor_weight</mat-icon>
+              <mat-error>20–300</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="col-12"><h2 class="section-label">Vitals</h2></div>
+          <div class="col-md-6 col-lg-4">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Blood pressure</mat-label>
+              <mat-select formControlName="bloodPressureSystolic">
+                @for (opt of bpOptions; track opt.value) {
+                  <mat-option [value]="opt.value">{{ opt.label }}</mat-option>
+                }
+              </mat-select>
+              <mat-icon matPrefix>monitor_heart</mat-icon>
+            </mat-form-field>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Heart rate</mat-label>
+              <mat-select formControlName="heartRate">
+                @for (opt of heartRateOptions; track opt.value) {
+                  <mat-option [value]="opt.value">{{ opt.label }}</mat-option>
+                }
+              </mat-select>
+              <mat-icon matPrefix>favorite</mat-icon>
+            </mat-form-field>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Pulse rate</mat-label>
+              <mat-select formControlName="pulseRate">
+                @for (opt of heartRateOptions; track opt.value) {
+                  <mat-option [value]="opt.value">{{ opt.label }}</mat-option>
+                }
+              </mat-select>
+              <mat-icon matPrefix>favorite</mat-icon>
+            </mat-form-field>
+          </div>
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Blood sugar (mg/dL)</mat-label>
+              <input matInput type="number" formControlName="bloodSugar" min="50" max="400" />
+              <mat-icon matPrefix>water_drop</mat-icon>
+              <mat-hint>Fasting: 70–100</mat-hint>
+            </mat-form-field>
+          </div>
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Cholesterol (mg/dL)</mat-label>
+              <input matInput type="number" formControlName="cholesterol" min="100" max="400" />
+              <mat-icon matPrefix>analytics</mat-icon>
+              <mat-hint>Desirable &lt;200</mat-hint>
+            </mat-form-field>
+          </div>
+
+          @if (form.get('checkupType')?.value === 'full_body') {
+            <div class="col-12">
+              <h2 class="section-label mb-3">Symptoms – select all that apply</h2>
+              <p class="text-muted small mb-3">We screen for 70+ conditions across cardiovascular, respiratory, digestive, neurological, and more.</p>
+              @for (cat of symptomCategories; track cat.label) {
+                <div class="symptom-category mb-4">
+                  <h3 class="category-title">{{ cat.label }}</h3>
+                  <div class="symptom-chips">
+                    @for (s of cat.symptoms; track s) {
+                      <button
+                        type="button"
+                        class="symptom-chip"
+                        [class.selected]="isSymptomSelected(s)"
+                        (click)="toggleSymptom(s)"
+                      >
+                        {{ s }}
+                      </button>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          <div class="col-12 pt-2">
+            <button
+              mat-flat-button
+              color="primary"
+              type="submit"
+              class="submit-btn px-5 py-2"
+              [disabled]="loading"
+            >
+              @if (loading) {
+                <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+              }
+              Get prediction
+            </button>
+          </div>
+        </div>
+      </form>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+}
+
+.main-content {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 64px);
+}
+
+.toolbar {
+  backdrop-filter: blur(8px);
+}
+
+.toolbar-dark {
+  background: rgba(0, 0, 0, 0.75) !important;
+  color: #f8fafc;
+}
+
+.brand-link {
+  color: #f8fafc !important;
+}
+
+.logo-icon {
+  color: #eab308;
+}
+
+::ng-deep .toolbar-dark .mat-mdc-button {
+  color: rgba(248, 250, 252, 0.9);
+}
+
+::ng-deep .toolbar-dark .mat-mdc-button:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+::ng-deep .active {
+  color: #eab308 !important;
+  font-weight: 600;
+}
+
+::ng-deep .toolbar-dark .mat-mdc-raised-button {
+  background: #eab308 !important;
+  color: #0f172a !important;
+}
+
+::ng-deep .toolbar-dark .mat-mdc-raised-button:hover {
+  background: #fbbf24 !important;
+}

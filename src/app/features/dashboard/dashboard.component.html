@@ -1,0 +1,123 @@
+<div class="dashboard-dark">
+  <header class="dashboard-hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">Welcome back, <span class="hero-name">{{ getUserName() }}</span></h1>
+        <p class="hero-subtitle">Here’s your health overview and quick actions</p>
+      </div>
+      <a mat-flat-button routerLink="/predict" class="cta-primary btn-accent">
+        <mat-icon>add</mat-icon>
+        New Prediction
+      </a>
+    </div>
+  </header>
+
+  <section class="stat-cards">
+    <div class="stat-card">
+      <div class="stat-icon-wrap icon-1"><mat-icon>assessment</mat-icon></div>
+      <div class="stat-body">
+        <span class="stat-value">{{ totalReports }}</span>
+        <span class="stat-label">Total checks</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon-wrap icon-2"><mat-icon>favorite</mat-icon></div>
+      <div class="stat-body">
+        <span class="stat-value">{{ lastReport ? (lastReport.prediction?.riskLevel || '—') : '—' }}</span>
+        <span class="stat-label">Latest risk</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon-wrap icon-3"><mat-icon>trending_up</mat-icon></div>
+      <div class="stat-body">
+        <span class="stat-value">70+</span>
+        <span class="stat-label">Conditions</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="dashboard-grid">
+    <div class="panel chart-panel">
+      <h2 class="panel-title">Risk distribution</h2>
+      <div class="chart-container" style="height: 280px;">
+        <canvas #riskChart></canvas>
+      </div>
+      <p class="chart-caption">Based on your recent checks</p>
+    </div>
+
+    <div class="panel recent-panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Recent health checks</h2>
+        <a mat-button routerLink="/history" class="link-all">View all</a>
+      </div>
+      @if (reports.length === 0) {
+        <div class="empty-state">
+          <mat-icon>analytics</mat-icon>
+          <p>No health checks yet</p>
+          <a mat-flat-button routerLink="/predict" class="btn-accent-inline">Run your first prediction</a>
+        </div>
+      } @else {
+        <div class="report-list">
+          @for (r of reports; track r.id || r.createdAt) {
+            <a [routerLink]="['/result', r.id]" class="report-item">
+              <span class="report-name">{{ r.prediction?.diseaseName || 'Health check' }}</span>
+              <span class="badge" [ngClass]="getRiskClass(r.prediction?.riskLevel || 'low')">
+                {{ (r.prediction?.riskLevel || 'low') | titlecase }}
+              </span>
+              <small class="report-date">{{ formatDate(r.createdAt) }}</small>
+            </a>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <section class="tips-section">
+    <div class="tips-section-header">
+      <h2 class="section-title">Health tips</h2>
+      <p class="tips-section-subtitle">Quick habits for better wellness</p>
+    </div>
+    <div class="tips-carousel-wrap">
+      <app-carousel
+        [slideCount]="healthTips.length * 2"
+        [loopSize]="healthTips.length"
+        [itemWidth]="340"
+        [gap]="20"
+        [showDots]="true"
+        [theme]="'dark'"
+        [autoPlayMs]="5500"
+        class="tips-carousel"
+      >
+        @for (tip of healthTipsForCarousel; track $index) {
+          <div class="tip-card">
+            <div class="tip-card-inner">
+              <div class="tip-icon-wrap">
+                <mat-icon>{{ tip.icon }}</mat-icon>
+              </div>
+              <h3 class="tip-title">{{ tip.title }}</h3>
+              <p class="tip-body">{{ tip.body }}</p>
+            </div>
+          </div>
+        }
+      </app-carousel>
+    </div>
+  </section>
+
+  <section class="quick-actions">
+    <h2 class="section-title">Quick actions</h2>
+    <div class="actions-row">
+      <a mat-flat-button routerLink="/predict" class="action-btn btn-accent-inline">
+        <mat-icon>favorite</mat-icon>
+        New health prediction
+      </a>
+      <a mat-stroked-button routerLink="/history" class="action-btn btn-outline">
+        <mat-icon>history</mat-icon>
+        Health history
+      </a>
+      <a mat-stroked-button routerLink="/explore" class="action-btn btn-outline">
+        <mat-icon>explore</mat-icon>
+        Explore health
+      </a>
+    </div>
+  </section>
+</div>

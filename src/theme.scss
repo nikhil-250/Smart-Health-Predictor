@@ -1,0 +1,21 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$primary: mat.define-palette(mat.$amber-palette, 500);
+$accent: mat.define-palette(mat.$amber-palette, 300);
+$warn: mat.define-palette(mat.$red-palette, 400);
+
+$smart-health-theme: mat.define-dark-theme((
+  color: (
+    primary: $primary,
+    accent: $accent,
+    warn: $warn,
+  ),
+  typography: mat.define-typography-config(
+    $font-family: 'Plus Jakarta Sans, system-ui, sans-serif',
+  ),
+  density: 0,
+));
+
+@include mat.all-component-themes($smart-health-theme);

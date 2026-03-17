@@ -1,0 +1,49 @@
+.admin-page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.admin-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.admin-table-card {
+  transition: box-shadow var(--app-transition);
+}
+
+.admin-table {
+  background: transparent !important;
+}
+
+::ng-deep .admin-table .mat-mdc-header-row {
+  background: var(--app-card-hover) !important;
+}
+::ng-deep .admin-table .mat-mdc-header-cell {
+  color: var(--app-text-muted) !important;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+::ng-deep .admin-table .mat-mdc-cell {
+  color: var(--app-text) !important;
+  border-bottom-color: var(--app-border) !important;
+}
+::ng-deep .admin-table .mat-mdc-row:hover {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+::ng-deep .admin-table .mat-mdc-row .mat-mdc-button {
+  color: var(--app-accent) !important;
+}
+
+.admin-footer {
+  border-top: 1px solid var(--app-border);
+  color: var(--app-text-muted);
+  font-size: 0.875rem;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
